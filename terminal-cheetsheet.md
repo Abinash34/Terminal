@@ -118,5 +118,137 @@ man ls # Shows the documentation about ls
 
   ```bash
   abinashray@Abinashs-MacBook-Pro ~ % pwd
+
   /Users/abinashray # Printed the home path
   ```
+
+ **_Intermidiate_**
+
+- `touch` - Used to create empty files as placeholders. If the file already exists it updates the timestamp on it. 
+
+**Example:**
+
+```bash
+
+touch filename.txt # Creates an empty file.
+
+touch filename.txt # If filename.txt already exists it timestamp is updated based on the current time
+
+touch file1.txt file2.txt file3.txt # Creates multiple files at once
+
+touch -t 202509012359.59 report.txt # set timestamp of report.txt to 01 Sept 2025 23:59:59.
+```
+
+- `nano` - Beginner-friendly text editor available on the terminal with a instrucion listed interface.
+
+**Example:**
+
+```bash
+
+nano filename.txt # Opens the file for editing. If it dosen't exist creates it and then openes it for editing.
+
+# ctrl + o  to save changes
+# ctrl + x  to exit
+```
+
+- `vim` - It is an advanced text editor that exists on Unix/Linux system. It is deeply integrated with server work, DevOps, Linux config, and advanced workflows. Learning vim means you can thrive on any system -- even a remote system witout GUI.
+
+```bash
+vim practice.txt # Creates if the file dosen't and only opens it for editing if it does.
+
+# Pressing i puts it in  -- INSERT -- mode. Used for adding text.
+
+# Pressing Esc reverts back to normal mode (Default) 
+
+# Pressing : puts it in command mode. Used for saving (w) and qutting (q) 
+```
+
+- ` cat` - Printing entire file contents to the terminal. Used for small files.
+- `less` - Opens file in a pager(scrollable viewer). Suitable for large files.
+- `head` - Shows first 10 lines by default on the terminal.
+- `tail` - Shows the last 10 lines by default.
+
+**Example:**
+
+```bash
+cat smallFile.txt # Outputs the contents of smallFile.txt.
+
+less bigFile.txt #  Displays the data inside bigFile.txt in a scrollable format.
+
+head -n 20 file.txt # Shows the first 20 lines of file.txt.
+
+tail -n 20 file.txt # Last 20 lines.
+```
+- `grep` - Filters output based on a certain conditions inside a file.
+
+**Example:**
+
+```bash
+grep "pattern" file.txt # Prints lines from file.txt that contain pattern.
+
+grep -v "pattern" file.txt # Prints all the lines that do not contain pattern.
+
+grep -w "cat" file.txt # prints lines that contain cat as standalone words.
+
+grep -i "hello" file.txt # (-i) case insensitive. Matches HELLO, Hello, HelLO, and etc.
+
+grep -n "error" file.txt # (-n) line numbers. Displays line numbers where error appears.
+
+grep -c "random" file.txt # (-c) counts . Shows how many lines contain random.
+
+grep -l "main()" *.txt # (-l) file names only. Lists all .txt files that contain at least one match with main() in the current directory.
+
+grep "^apple" file.txt. # ^ finds lines starting with apple.
+
+grep "apple$" file.txt. # $ finds the lines ending with apple.
+
+grep -r "TODO" . # (-r) recursive search. Finds TODO in all files in the current directory.
+
+grep -E "cat|dog" animals.txt # Prints any line from animal.txt containg cat or dog
+```
+- `find` - A command-line utility used to search for files and directories by path and conditions (name, type, size, permissions, etc.). It can crawl the entire filesystem if started at /, but accessing protected directories requires elevated permissions (e.g., sudo). 
+find [path] [options] [expression] - basic syntax
+path → where to start searching (e.g., /, . for current dir).
+options/expression → what to look for (name, type, size, etc.).
+
+**Example:**
+
+```bash
+find . -name "file.txt" # Search for file.txt in the current directory (.).
+
+find . -iname "file.txt" # Case sensitive search for the expression "..".
+
+find . -name "*.txt" # lists all files under the extension of .txt.
+
+find . -type d -iname "backup" # (-type d) restricts the search to folders. Lists all folders in the current directory based on the expression.
+
+find . -name "*.java" -exec rm -vi {} \; # Searches the current directory and subfolders for all the files under .java extension and delets them. 
+#{find .} - Searches the current directory.
+#{-name "*.java"} - Matches all .java files.
+#{-exec} - An action used with find to run a command on each file found by it. E.g rm, ls, mv.
+#{rm -vi} - remove, (-v), (-i).
+#{{}} - Placeholder for each found file.
+#{/;} - Ends -exec clause.
+```
+- `mdfind` - Command-line interface to Spotlight Search. It queries spotlight metadata index. It is faster than " find ". It searches file names, contents, and metadata atributes(like author, app bundle ID, Keywords, etc).
+
+**Example:**
+
+```bash
+mdfind "Safari" # Searches the entire system index (spotlight index) for anything matching Safari. It return paths of files, folders, or apps whose metadata or content contains the string Safari.
+
+mdfind -name "Safari" # Search is restricted to names.
+
+mdfind "notes" -onlyin ~/Documents # -onlyin directory restricts the search to the directory.
+
+#--- metadata quries ---
+
+mdfind "kMDItemKind == 'PDF'" # Finds all pdfs in the mac.
+
+mdfind "kMDItemAuthors == 'Abinash Ray' " # Finds files authored by me.
+
+mdfind "kMDItemFSName == 'resume.pdf' " # Matches exact filename.
+```
+
+- Note: ` mdfind ` is better than ` find ` since it has access to spotlight's prebuilt index. It can easily manage bundles, caches, preferences if indexed, But if spotlight indexing is disabled for a folder like hidden files or some system files then it doesn't list them.  `find` is better for precise queries based on permissions, exact path, etc.
+
